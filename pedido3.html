@@ -1,0 +1,108 @@
+<!-- gif diferente do otro pedido -->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Te amo!</title>
+
+    <style>
+        body{
+            background-color: red;
+            text-align: center;
+            margin: 0;
+            padding: 20px 0;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .painel{
+            padding-top: 20px;
+            margin: auto;
+            width: 500px;
+            max-width: 90%;
+            height: 570px;
+            background-color: white;
+            border-radius: 20px;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+
+        h1{
+            font-size: 32px;
+            margin: 0 0 10px 0;
+        }
+
+        .painel img{
+            display: block;
+            margin: 0 auto;
+            max-width: 90%;
+            max-height: 300px;
+        }
+
+        h2{
+            margin: 15px 0;
+        }
+
+        #sim{
+            width: 80px;
+            height: 60px;
+            border-radius: 10px;
+            background-color: red;
+            color: bisque;
+            font-size: 25px;
+            margin-left: -90px;
+        }
+
+        #nao{
+            position: fixed;
+            z-index: 10;
+            width: 80px;
+            height: 60px;
+            border-radius: 10px;
+            background-color: red;
+            color: bisque;
+            font-size: 25px;
+            margin-left: 10px;
+            border: 3px solid white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="painel">
+        <h1>Aceita namorar comigo Beatriz?</h1>
+        <img src="https://gifman.net/wp-content/uploads/2019/06/ursinhos-fofos-mordidas.gif">
+        <h2>Minha linda princesa!</h2>
+
+        <a href="https://media.tenor.com/_YoesJxE1tYAAAAj/panda-%C3%B6p%C3%BCc%C3%BCk.gif"><button id="sim"> Sim! </button></a>
+        <button id="nao"> Não! </button>
+    </div>
+
+<script>
+    var botaoNao = document.getElementById("nao");
+
+    function fuja(){
+        var larguraJanela = document.documentElement.clientWidth;
+        var alturaJanela = window.innerHeight;
+
+        var maxX = larguraJanela - botaoNao.offsetWidth;
+        var maxY = alturaJanela - botaoNao.offsetHeight;
+
+        var aleatorioX = Math.floor(Math.random() * maxX);
+        var aleatorioY = Math.floor(Math.random() * maxY);
+
+        botaoNao.style.marginLeft = "0px";
+        botaoNao.style.left = aleatorioX + "px";
+        botaoNao.style.top = aleatorioY + "px";
+    }
+
+    botaoNao.addEventListener("mouseover", fuja);
+    botaoNao.addEventListener("touchstart", function(e){
+        e.preventDefault();
+        fuja();
+    });
+</script>
+
+</body>
+</html>
